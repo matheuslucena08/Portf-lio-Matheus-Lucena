@@ -1,0 +1,53 @@
+/* ─────────────────────────────────────────────────────────────
+   Seção "Sobre mim" — mesma prancheta de 1800 px (print de 1800 × 1002).
+   Escreva em "px de design"; o build.py converte para calc(N * var(--u)).
+   Use "rpx" para px reais (ex.: tamanho mínimo de fonte).
+   ───────────────────────────────────────────────────────────── */
+
+.about { position: relative; background: #000; container-type: inline-size; color: #fff; scroll-margin-top: calc(100vw * 120 / 1800); overflow: hidden; }
+.about__inner { --u: calc(100cqw / 1800); }
+.about__inner { position: relative; height: 1002px; }
+
+/* moldura laranja (a cabeça passa por cima do fio superior) */
+.about__frame {
+  position: absolute; left: 70px; top: 198px; width: 1660px; height: 788px; box-sizing: border-box;
+  border: 15px solid #f86108; pointer-events: none;
+}
+
+/* foto recortada: o topo do fio laranja fica "atrás" da cabeça (transparência na faixa do fio) */
+.about__photo { position: absolute; left: 1040px; top: 30px; width: 660px; height: 940px; margin: 0; z-index: 2; }
+.about__photo img { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-drag: none; }
+
+.about__text { position: absolute; left: 176px; top: 258px; z-index: 1; }
+.about__tag {
+  display: flex; align-items: center; justify-content: center; margin: 0; box-sizing: border-box;
+  width: 346px; height: 60px; padding: 3px 0 0; border-radius: 24px;
+  border: 1px solid rgba(255,255,255,.5); background: linear-gradient(180deg, #191919, #1c1c1c);
+  font: 400 21px/1 var(--gothic); color: #a3a3a3; text-transform: uppercase; white-space: nowrap;
+  font-size: max(10rpx, 21px); letter-spacing: .45px;
+}
+.about__title {
+  margin: 29px 0 0; font: 700 84.3px/75px var(--gothic); letter-spacing: 0; color: #fff; white-space: nowrap;
+  font-size: max(26rpx, 84.3px);
+}
+.about__body { margin-top: 12px; }
+.about__body p { margin: 0 0 25px; font: 400 30.2px/45px var(--gothic); color: #e6e6e6; white-space: nowrap; font-size: max(13rpx, 30.2px); }
+.about__body p:last-child { margin-bottom: 0; }
+
+/* ── celular / tablet ── foto no topo (a cabeça cruza o fio), texto embaixo */
+@media (max-width: 900px) {
+  .about__inner { --u: min(calc(100cqw / 700), 1.1px); }
+  .about__inner { width: calc(700 * var(--u)); margin: 0 auto; height: auto; padding-bottom: 40px; display: flex; flex-direction: column; }
+  .about__photo {
+    position: relative; left: auto; top: auto; width: 484px; height: auto; margin-left: 180px; order: 1;
+    -webkit-mask-image: linear-gradient(#000 48%, transparent 86%); mask-image: linear-gradient(#000 48%, transparent 86%);
+  }
+  .about__photo img { height: auto; }
+  .about__frame { left: 24px; top: 123.2px; width: 652px; height: auto; bottom: 16px; border-width: 11px; }
+  .about__text { order: 2; position: relative; left: auto; top: auto; margin: -50px 0 0 70px; width: 560px; }
+  .about__tag { width: auto; display: inline-flex; height: 44px; padding: 2px 20px 0; border-radius: 16px; font-size: max(10rpx, 20px); }
+  .about__title { margin-top: 20px; font-size: max(26rpx, 60px); line-height: 1.08; white-space: normal; }
+  .about__body { margin-top: 20px; }
+  .about__body p { white-space: normal; font-size: max(13rpx, 28px); line-height: 1.55; margin-bottom: 18px; }
+  .about__title br, .about__body br { display: none; }
+}

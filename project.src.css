@@ -1,0 +1,119 @@
+/* ─────────────────────────────────────────────────────────────
+   Página de projeto — a mesma prancheta de 1800 px da home (print de 1180 px = escala 0,656).
+   Escreva em "px de design"; o build.py converte para calc(N * var(--u)).
+   Use "rpx" para px reais (ex.: tamanho mínimo de fonte).
+   ───────────────────────────────────────────────────────────── */
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.pj { position: relative; container-type: inline-size; background: #000; color: #fff; }
+.pj__top { --u: calc(100cqw / 1800); }
+
+/* ── cabeçalho (mesma barra da hero) ── */
+.pnav { --u: calc(100vw / 1800); }
+.pnav {
+  position: sticky; top: 0; z-index: 50; height: 138px; border-bottom: 1px solid rgba(255,255,255,.28);
+  background: rgba(10,10,12,.42);
+  -webkit-backdrop-filter: blur(20px) saturate(1.35); backdrop-filter: blur(20px) saturate(1.35);
+}
+.pnav a { text-decoration: none; }
+.pnav__brand {
+  position: absolute; left: 71px; top: 27px; width: 347px; height: 80px;
+  border: 1px solid rgba(255,255,255,.2); border-radius: 40px;
+  background: linear-gradient(180deg, #161616, #1a1a1a); display: block;
+}
+.pnav__avatar { position: absolute; left: 15px; top: 5px; width: 69px; height: 69px; border-radius: 50%; object-fit: cover; }
+.pnav__name {
+  position: absolute; left: 100px; top: 0; height: 78px; display: flex; align-items: center;
+  font: 500 29.4px/1 var(--name); color: #ddd; white-space: nowrap;
+}
+.pnav__name b { font-weight: 600; margin-left: .27em; }
+.pnav__links {
+  position: absolute; right: 86px; top: 0; height: 136px; display: flex; align-items: center; gap: 41px;
+  font: 400 30.3px/1 var(--gothic); color: #ededed; padding-top: 8px; white-space: nowrap;
+}
+.pnav__links a { color: inherit; transition: opacity .25s; }
+.pnav__links a:hover, .pnav__links a:focus-visible { opacity: .65; }
+.pnav__toggle { display: none; }
+.pnav a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+
+/* ── topo do projeto ── */
+.pj__hero {
+  display: grid; grid-template-columns: minmax(0, 1fr) 783px; grid-template-rows: auto auto 1fr auto; column-gap: 60px;
+  grid-template-areas: "tag cover" "title cover" "desc cover" "btn cover";
+  padding: 73px 72px 71px; border-bottom: 1px solid rgba(255,255,255,.35);
+}
+.pj__tag {
+  grid-area: tag; justify-self: start; display: inline-flex; align-items: center; margin: 0; height: 60px; padding: 3px 18px 0;
+  border: 1px solid rgba(255,255,255,.5); border-radius: 22px; background: linear-gradient(180deg, #191919, #1c1c1c);
+  font: 400 21px/1 var(--gothic); color: #a3a3a3; text-transform: uppercase; white-space: nowrap; font-size: max(10rpx, 21px);
+}
+.pj__title { grid-area: title; margin: 20px 0 0; font: 700 43.2px/52px var(--gothic); color: #fff; font-size: max(17rpx, 43.2px); }
+.pj__desc { grid-area: desc; margin: 16px 0 0; max-width: 765px; font: 400 30.1px/45.5px var(--gothic); color: #e0e0e0; font-size: max(14rpx, 30.1px); }
+.pj__cover {
+  grid-area: cover; position: relative; margin: 0; aspect-ratio: 783 / 506; overflow: hidden; background: #0d0d0f;
+  border: 1px solid rgba(255,255,255,.5); border-radius: 28px;
+}
+.pj__cover::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); }
+.pj__cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pj__btn {
+  grid-area: btn; align-self: end; justify-self: start; display: inline-flex; align-items: center; justify-content: center; gap: 14px;
+  height: 76px; padding: 3px 38px 0; border-radius: 26px; background: var(--orange); border: 1px solid rgba(255,255,255,.16);
+  color: #ffeee5; text-decoration: none; font: 700 29px/1 var(--gothic); font-size: max(13rpx, 29px); white-space: nowrap;
+  transition: filter .2s ease, transform .2s ease;
+}
+.pj__btn svg { width: 31px; height: 31px; flex: none; margin-top: -2px; }
+.pj__btn:hover { filter: brightness(1.08); }
+.pj__btn:active { transform: scale(.985); }
+.pj__btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+.pj__btn[hidden] { display: none; }
+
+/* ── páginas do projeto (imagens encostadas, de ponta a ponta) ── */
+.pj__gallery { margin: 70px auto 0; padding: 0; width: min(calc(100% - 96rpx), 1600rpx); }   /* mín. 48 px de cada lado; largura máxima 1600 px, centralizada (mude o 1600 para ajustar) */
+.pj__gallery img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; object-fit: cover; }
+.pj__gallery:empty { display: none; }
+
+.pj__missing { padding: 180px 72px; text-align: center; font: 400 36px/1.5 var(--gothic); color: #e5e5e5; font-size: max(16rpx, 36px); }
+.pj__missing a { color: var(--orange); }
+.pj__missing[hidden] { display: none; }
+
+/* ── celular / tablet ── */
+@media (max-width: 900px) {
+  .pj__top { --u: min(calc(100cqw / 700), 1.1px); }
+  .pnav { height: 74rpx; padding: max(8rpx, env(safe-area-inset-top)) 16rpx 8rpx; display: flex; align-items: center; justify-content: space-between; }
+  .pnav__brand { position: relative; left: auto; top: auto; width: auto; height: 52rpx; padding: 0 18rpx 0 4rpx; display: flex; align-items: center; gap: 9rpx; border-radius: 99rpx; }
+  .pnav__avatar { position: relative; left: auto; top: auto; width: 40rpx; height: 40rpx; flex: none; }
+  .pnav__name { position: static; height: auto; font-size: 15rpx; }
+  .pnav__toggle {
+    display: grid; place-items: center; flex: none; cursor: pointer; width: 52rpx; height: 52rpx; padding: 0; border-radius: 50%;
+    border: 1rpx solid rgba(255,255,255,.2); background: linear-gradient(180deg, #161616, #1a1a1a); color: #ededed; -webkit-tap-highlight-color: transparent;
+  }
+  .pnav__toggle span, .pnav__toggle span::before, .pnav__toggle span::after { display: block; width: 18rpx; height: 2rpx; border-radius: 2rpx; background: currentColor; transition: transform .3s ease, background .3s ease; }
+  .pnav__toggle span { position: relative; }
+  .pnav__toggle span::before, .pnav__toggle span::after { content: ""; position: absolute; left: 0; }
+  .pnav__toggle span::before { top: -6px; }
+  .pnav__toggle span::after { top: 6rpx; }
+  .pnav.is-open .pnav__toggle span { background: transparent; }
+  .pnav.is-open .pnav__toggle span::before { transform: translateY(6rpx) rotate(45deg); }
+  .pnav.is-open .pnav__toggle span::after { transform: translateY(-6px) rotate(-45deg); }
+  .pnav__toggle:focus-visible { outline: 2rpx solid var(--blue); outline-offset: 3rpx; }
+  .pnav__links {
+    position: absolute; top: calc(100% + 8rpx); left: 16rpx; right: 16rpx; height: auto; padding: 8rpx; flex-direction: column; align-items: stretch; gap: 2rpx; font-size: 17rpx;
+    border: 1rpx solid rgba(255,255,255,.2); border-radius: 22rpx; background: rgba(10,10,12,.94); -webkit-backdrop-filter: blur(14rpx); backdrop-filter: blur(14rpx);
+    opacity: 0; visibility: hidden; transform: translateY(-8px); pointer-events: none; transition: opacity .25s ease, transform .25s ease, visibility 0s linear .25s;
+  }
+  .pnav.is-open .pnav__links { opacity: 1; visibility: visible; transform: none; pointer-events: auto; transition-delay: 0s; }
+  .pnav__links a { padding: 14rpx 16rpx; border-radius: 14rpx; }
+  .pnav__links a:active { background: rgba(255,255,255,.08); }
+
+  .pj__hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "tag" "title" "desc" "cover" "btn"; padding: 48px 36px; column-gap: 0; }
+  .pj__tag { height: 44px; padding: 2px 20px 0; border-radius: 16px; font-size: max(10rpx, 20px); }
+  .pj__title { margin-top: 18px; font-size: max(24rpx, 48px); line-height: 1.15; }
+  .pj__desc { margin-top: 14px; max-width: none; font-size: max(14rpx, 26px); line-height: 1.55; }
+  .pj__cover { margin-top: 30px; border-radius: 22px; }
+  .pj__btn { margin-top: 30px; align-self: stretch; justify-self: stretch; height: 66px; border-radius: 22px; font-size: max(14rpx, 26px); gap: 10px; }
+  .pj__btn svg { width: 28px; height: 28px; }
+  .pj__gallery { margin: 48px auto 0; width: calc(100% - 32rpx); }
+  .pj__missing { padding: 100px 36px; font-size: max(16rpx, 28px); }
+}

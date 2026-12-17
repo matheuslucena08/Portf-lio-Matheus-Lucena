@@ -1,0 +1,87 @@
+/* ─────────────────────────────────────────────────────────────
+   Seção "Projetos" — desenhada na mesma prancheta de 1800 px da hero.
+   Escreva em "px de design"; o build.py converte para calc(N * var(--u)).
+   Use "rpx" quando precisar de px reais (ex.: tamanho mínimo de fonte).
+   ───────────────────────────────────────────────────────────── */
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.work { position: relative; background: #000; container-type: inline-size; color: #fff; }
+.work__inner { --u: calc(100cqw / 1800); }
+.work__inner { padding: calc(186 * var(--u)) calc(72 * var(--u)) calc(181 * var(--u)); }
+
+/* ── cabeçalho ── */
+.work__head { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.work__tag, .card__tag {
+  display: inline-flex; align-items: center; margin: 0;
+  border: 1px solid rgba(255,255,255,.5); border-radius: calc(22 * var(--u));
+  background: linear-gradient(180deg, #191919, #1c1c1c);
+  font: 400 calc(21 * var(--u))/1 var(--gothic); color: #a3a3a3; text-transform: uppercase; white-space: nowrap;
+  font-size: max(11px, calc(21 * var(--u)));
+}
+.work__tag { height: calc(60 * var(--u)); padding: calc(3 * var(--u)) calc(18 * var(--u)) 0; }
+.work__title {
+  margin: calc(27 * var(--u)) 0 0; max-width: calc(860 * var(--u));
+  font: 700 calc(60.2 * var(--u))/calc(68 * var(--u)) var(--gothic); letter-spacing: 0; color: #fff; text-wrap: balance;
+  font-size: max(24px, calc(60.2 * var(--u)));
+}
+
+/* ── filtros ── */
+.work__filters { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(18 * var(--u)); margin-top: calc(53 * var(--u)); }
+.chip {
+  height: calc(78 * var(--u)); padding: calc(4 * var(--u)) calc(37.5 * var(--u)) 0; border-radius: calc(24 * var(--u)); cursor: pointer;
+  border: 1.5px solid #fff; background: transparent; color: #fff;
+  font: 400 calc(29.9 * var(--u))/1 var(--gothic); font-size: max(13px, calc(29.9 * var(--u)));
+  transition: background .25s ease, border-color .25s ease, color .25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.chip:hover { background: rgba(255,255,255,.07); }
+.chip[aria-pressed="true"] { border-color: var(--orange); color: var(--orange); font-weight: 700; background: transparent; }
+.chip:focus-visible, .card:focus-visible { outline: calc(2 * var(--u)) solid var(--blue); outline-offset: calc(4 * var(--u)); }
+
+/* ── grade ── */
+.work__grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(90 * var(--u)); row-gap: calc(113.5 * var(--u));
+  margin-top: calc(120 * var(--u));
+  transition: opacity .22s ease, transform .22s ease;
+}
+.work__grid.is-switching { opacity: 0; transform: translateY(10px); }
+.work__empty { margin: calc(80 * var(--u)) 0 0; text-align: center; color: #a3a3a3; font: 400 calc(30 * var(--u))/calc(45 * var(--u)) var(--gothic); font-size: max(14px, calc(30 * var(--u))); }
+
+.card[hidden] { display: none; }
+.card { display: block; color: inherit; text-decoration: none; min-width: 0; }
+.card__media {
+  position: relative; aspect-ratio: 783 / 506; overflow: hidden; background: #0d0d0f;
+  border: 1px solid rgba(255,255,255,.5); border-radius: calc(28 * var(--u));
+  transition: border-color .4s ease;
+}
+.card__media::after {          /* segundo fio da borda, como no layout */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 calc(1 * var(--u)) rgba(255,255,255,.25);
+}
+.card__media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+a.card:hover .card__media { border-color: rgba(255,255,255,.85); }
+a.card:hover .card__media img { transform: scale(1.035); }
+
+.card__tag { height: calc(61 * var(--u)); margin-top: calc(35 * var(--u)); padding: calc(3 * var(--u)) calc(17 * var(--u)) 0; font-size: max(10px, calc(20.75 * var(--u))); }
+.card__title { margin: calc(23 * var(--u)) 0 0; font: 700 calc(43.2 * var(--u))/calc(52 * var(--u)) var(--gothic); color: #fff; font-size: max(17px, calc(43.2 * var(--u))); }
+.card__desc  { margin: calc(16 * var(--u)) 0 0; font: 400 calc(30.1 * var(--u))/calc(45.5 * var(--u)) var(--gothic); color: #e5e5e5; font-size: max(14px, calc(30.1 * var(--u))); }
+
+/* entrada suave ao rolar (só com JS ligado) */
+.js .card { opacity: 0; transform: translateY(calc(26 * var(--u))); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--delay, 0s); }
+.js .card.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .js .card { opacity: 1; transform: none; transition: none; }
+  .work__grid, .card__media img { transition: none; }
+}
+
+/* ── celular / tablet estreito: uma coluna ── */
+@media (max-width: 820px) {
+  .work__inner { --u: calc(100cqw / 700); }
+  .work__inner { padding: calc(120 * var(--u)) calc(36 * var(--u)) calc(120 * var(--u)); }
+  .work__grid { grid-template-columns: 1fr; row-gap: calc(84 * var(--u)); margin-top: calc(64 * var(--u)); }
+  .work__filters { gap: calc(12 * var(--u)); margin-top: calc(40 * var(--u)); }
+  .chip { height: calc(66 * var(--u)); padding: calc(3 * var(--u)) calc(28 * var(--u)) 0; border-radius: calc(20 * var(--u)); font-size: max(13px, calc(27 * var(--u))); }
+  .work__title { margin-top: calc(20 * var(--u)); }
+}

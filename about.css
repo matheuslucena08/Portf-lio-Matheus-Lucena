@@ -1,0 +1,53 @@
+/* ─────────────────────────────────────────────────────────────
+   Seção "Sobre mim" — mesma prancheta de 1800 px (print de 1800 × 1002).
+   Escreva em "px de design"; o build.py converte para calc(N * var(--u)).
+   Use "rpx" para px reais (ex.: tamanho mínimo de fonte).
+   ───────────────────────────────────────────────────────────── */
+
+.about { position: relative; background: #000; container-type: inline-size; color: #fff; scroll-margin-top: calc(100vw * 120 / 1800); overflow: hidden; }
+.about__inner { --u: calc(100cqw / 1800); }
+.about__inner { position: relative; height: calc(1002 * var(--u)); }
+
+/* moldura laranja (a cabeça passa por cima do fio superior) */
+.about__frame {
+  position: absolute; left: calc(70 * var(--u)); top: calc(198 * var(--u)); width: calc(1660 * var(--u)); height: calc(788 * var(--u)); box-sizing: border-box;
+  border: calc(15 * var(--u)) solid #f86108; pointer-events: none;
+}
+
+/* foto recortada: o topo do fio laranja fica "atrás" da cabeça (transparência na faixa do fio) */
+.about__photo { position: absolute; left: calc(1040 * var(--u)); top: calc(30 * var(--u)); width: calc(660 * var(--u)); height: calc(940 * var(--u)); margin: 0; z-index: 2; }
+.about__photo img { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-drag: none; }
+
+.about__text { position: absolute; left: calc(176 * var(--u)); top: calc(258 * var(--u)); z-index: 1; }
+.about__tag {
+  display: flex; align-items: center; justify-content: center; margin: 0; box-sizing: border-box;
+  width: calc(346 * var(--u)); height: calc(60 * var(--u)); padding: calc(3 * var(--u)) 0 0; border-radius: calc(24 * var(--u));
+  border: 1px solid rgba(255,255,255,.5); background: linear-gradient(180deg, #191919, #1c1c1c);
+  font: 400 calc(21 * var(--u))/1 var(--gothic); color: #a3a3a3; text-transform: uppercase; white-space: nowrap;
+  font-size: max(10px, calc(21 * var(--u))); letter-spacing: .45px;
+}
+.about__title {
+  margin: calc(29 * var(--u)) 0 0; font: 700 calc(84.3 * var(--u))/calc(75 * var(--u)) var(--gothic); letter-spacing: 0; color: #fff; white-space: nowrap;
+  font-size: max(26px, calc(84.3 * var(--u)));
+}
+.about__body { margin-top: calc(12 * var(--u)); }
+.about__body p { margin: 0 0 calc(25 * var(--u)); font: 400 calc(30.2 * var(--u))/calc(45 * var(--u)) var(--gothic); color: #e6e6e6; white-space: nowrap; font-size: max(13px, calc(30.2 * var(--u))); }
+.about__body p:last-child { margin-bottom: 0; }
+
+/* ── celular / tablet ── foto no topo (a cabeça cruza o fio), texto embaixo */
+@media (max-width: 900px) {
+  .about__inner { --u: min(calc(100cqw / 700), 1.1px); }
+  .about__inner { width: calc(700 * var(--u)); margin: 0 auto; height: auto; padding-bottom: calc(40 * var(--u)); display: flex; flex-direction: column; }
+  .about__photo {
+    position: relative; left: auto; top: auto; width: calc(484 * var(--u)); height: auto; margin-left: calc(180 * var(--u)); order: 1;
+    -webkit-mask-image: linear-gradient(#000 48%, transparent 86%); mask-image: linear-gradient(#000 48%, transparent 86%);
+  }
+  .about__photo img { height: auto; }
+  .about__frame { left: calc(24 * var(--u)); top: calc(123.2 * var(--u)); width: calc(652 * var(--u)); height: auto; bottom: calc(16 * var(--u)); border-width: calc(11 * var(--u)); }
+  .about__text { order: 2; position: relative; left: auto; top: auto; margin: -50px 0 0 calc(70 * var(--u)); width: calc(560 * var(--u)); }
+  .about__tag { width: auto; display: inline-flex; height: calc(44 * var(--u)); padding: calc(2 * var(--u)) calc(20 * var(--u)) 0; border-radius: calc(16 * var(--u)); font-size: max(10px, calc(20 * var(--u))); }
+  .about__title { margin-top: calc(20 * var(--u)); font-size: max(26px, calc(60 * var(--u))); line-height: 1.08; white-space: normal; }
+  .about__body { margin-top: calc(20 * var(--u)); }
+  .about__body p { white-space: normal; font-size: max(13px, calc(28 * var(--u))); line-height: 1.55; margin-bottom: calc(18 * var(--u)); }
+  .about__title br, .about__body br { display: none; }
+}

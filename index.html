@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Matheus Lucena — Product Designer &amp; Branding</title>
+  <meta name="description" content="Design que conecta ideias, pessoas e experiências. Portfólio de Matheus Lucena, Product Designer e Branding.">
+  <meta name="theme-color" content="#000000">
+  <link rel="preload" as="image" href="img/hero-base.webp" type="image/webp">
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="work.css">
+  <link rel="stylesheet" href="about.css">
+  <link rel="stylesheet" href="contact.css">
+  <link rel="stylesheet" href="footer.css">
+</head>
+<body>
+
+  <!--
+    data-reveal-src      → fotografia 2 (revelada pelo cursor)
+    data-reveal-fallback → PNG original, usado só se o navegador não abrir o WebP
+  -->
+  <!-- Barra fixa (acompanha a rolagem, com vidro) -->
+  <nav class="nav" aria-label="Principal">
+    <a class="nav__brand" href="#" aria-label="Matheus Lucena — início">
+      <img class="nav__avatar" src="img/avatar.png" alt="" width="69" height="69">
+      <span class="nav__name">Matheus<b>Lucena</b></span>
+    </a>
+    <button class="nav__toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+    <div class="nav__links" id="menu">
+      <a href="#sobre">Sobre mim</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#contato">Entrar em contato</a>
+    </div>
+  </nav>
+
+  <header class="hero" data-hero-reveal
+          data-reveal-src="img/hero-reveal.webp"
+          data-reveal-fallback="img/hero-reveal.png">
+    <div class="hero__frame">
+
+      <div class="hero__art">
+        <picture>
+          <source srcset="img/hero-base.webp" type="image/webp">
+          <img class="hero__base" src="img/hero-base.png" width="1800" height="1200"
+               alt="Retrato de Matheus Lucena sobre fundo escuro com fumaça azul"
+               fetchpriority="high" decoding="async">
+        </picture>
+        <canvas class="hero__halo" aria-hidden="true"></canvas>
+        <canvas class="hero__reveal" aria-hidden="true"></canvas>
+        <canvas class="hero__trail" aria-hidden="true"></canvas>
+
+        <!-- ferramentas (decorativas) -->
+        <div class="tool tool--claude tool--glass" aria-hidden="true"><img src="img/icon-claude.png" alt=""></div>
+        <div class="tool tool--framer tool--glass" aria-hidden="true"><img src="img/icon-framer.png" alt=""></div>
+        <div class="tool tool--openai tool--blue" aria-hidden="true"><img src="img/icon-openai.png" alt=""></div>
+        <div class="tool tool--photoshop tool--blue" aria-hidden="true"><img src="img/icon-photoshop.png" alt=""></div>
+        <div class="tool tool--figma tool--orange" aria-hidden="true"><img src="img/icon-figma.png" alt=""></div>
+        <div class="tool tool--illustrator tool--orange" aria-hidden="true"><img src="img/icon-illustrator.png" alt=""></div>
+      </div>
+      <div class="hero__shade" aria-hidden="true"></div>
+
+
+      <div class="hero__content">
+        <p class="tag">PRODUCT DESIGNER  ·BRANDING</p>
+        <h1 class="hero__title">Design que <br>conecta ideias, <br>pessoas e <br>experiências.</h1>
+        <p class="hero__lead">Transformo ideias em experiências digitais e <br>identidades visuais, unindo estratégia, <br>estética e funcionalidade.</p>
+        <a class="btn btn--primary" href="#contato">Entrar em contato</a>
+        <a class="btn btn--ghost" href="#projetos">Explorar projetos
+          <svg viewBox="0 0 16 19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 2.5 8 8.5l6.5-6M1.5 10.5 8 16.5l6.5-6"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ═════════ PROJETOS — os dados vêm de content/portfolio.json (editado pelo CMS em /admin) ═════════ -->
+  <section class="work" id="projetos" data-work data-src="content/portfolio.json" aria-labelledby="work-title">
+    <div class="work__inner">
+      <header class="work__head">
+        <p class="work__tag" data-bind="eyebrow">Conceito &amp; Criação</p>
+        <h2 class="work__title" id="work-title" data-bind="title">Projetos que transformam ideias em experiências.</h2>
+      </header>
+      <div class="work__filters" role="group" aria-label="Filtrar projetos por categoria"></div>
+      <div class="work__grid" aria-live="polite"></div>
+      <p class="work__empty" hidden>Nenhum projeto nesta categoria ainda.</p>
+    </div>
+  </section>
+
+  <!-- ═════════ SOBRE MIM ═════════ -->
+  <section class="about" id="sobre" aria-labelledby="about-title">
+    <div class="about__inner">
+      <div class="about__frame" aria-hidden="true"></div>
+      <div class="about__text">
+        <p class="about__tag">About me | Matheus Lucena</p>
+        <h2 class="about__title" id="about-title">Por trás de <br>cada criação.</h2>
+        <div class="about__body">
+          <p>Sou Product Designer, com experiência em design <br>gráfico, UI/UX, branding e desenvolvimento de interfaces.</p>
+          <p>Ao longo da minha trajetória, desenvolvi projetos de <br>branding, websites e interfaces, além de experiências <br>com marketing e gestão de e-commerce.</p>
+          <p>Gosto de unir criatividade e estratégia, explorando o <br>design como ferramenta para comunicar, solucionar <br>problemas e criar experiências significativas.</p>
+        </div>
+      </div>
+      <picture class="about__photo">
+        <source srcset="img/about-photo.webp" type="image/webp">
+        <img src="img/about-photo.png" width="660" height="940" loading="lazy" decoding="async"
+             alt="Matheus Lucena, de camisa azul, sentado e olhando para a câmera">
+      </picture>
+    </div>
+  </section>
+
+<!--partial:contact-->
+  <!-- ═════════ ENTRE EM CONTATO — formulário enviado pelo Netlify Forms ═════════ -->
+  <section class="contact" id="contato" aria-labelledby="contact-title">
+    <div class="contact__inner">
+      <picture class="contact__bg" aria-hidden="true">
+        <source media="(max-width: 900px)" srcset="img/contact-bg-m.webp" type="image/webp">
+        <source media="(max-width: 900px)" srcset="img/contact-bg-m.jpg">
+        <source srcset="img/contact-bg.webp" type="image/webp">
+        <img src="img/contact-bg.jpg" alt="" loading="lazy" decoding="async">
+      </picture>
+
+      <div class="contact__text">
+        <p class="contact__tag">Vamos criar algo juntos</p>
+        <h2 class="contact__title" id="contact-title">Seu projeto <br>começa aqui.</h2>
+        <p class="contact__lead">Toda boa colaboração começa com uma <br>conversa. Compartilhe sua ideia ou projeto. Será <br>um prazer conhecer seus planos e explorar novas <br>possibilidades juntos.</p>
+      </div>
+
+      <form class="contact__card" name="contato" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" data-contact-form novalidate>
+        <input type="hidden" name="form-name" value="contato">
+        <p class="contact__hp"><label>Não preencha: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <label class="sr-only" for="c-name">Seu nome</label>
+        <input class="field" id="c-name" name="name" type="text" placeholder="Seu nome" autocomplete="name" required>
+        <label class="sr-only" for="c-email">E-mail</label>
+        <input class="field" id="c-email" name="email" type="email" placeholder="E-mail" autocomplete="email" required>
+        <label class="sr-only" for="c-topic">O que vamos desenvolver?</label>
+        <input class="field" id="c-topic" name="topic" type="text" placeholder="O que vamos desenvolver?">
+        <label class="sr-only" for="c-message">Descreva seu projeto</label>
+        <textarea class="field" id="c-message" name="message" placeholder="Descreva seu projeto" required></textarea>
+        <label class="sr-only" for="c-size">Quantidade de funcionários</label>
+        <select class="field" id="c-size" name="employees">
+          <option value="" selected disabled hidden>Quantidade de funcionários</option>
+          <option>Apenas 1</option>
+          <option>Eu e mais um</option>
+          <option>Até 5</option>
+          <option>Até 10</option>
+          <option>Mais que 10</option>
+        </select>
+        <label class="sr-only" for="c-budget">Orçamento esperado</label>
+        <select class="field" id="c-budget" name="budget">
+          <option value="" selected disabled hidden>Orçamento esperado</option>
+          <option>R$ 1.500 a R$ 2.000</option>
+          <option>R$ 2.100 a R$ 3.500</option>
+          <option>R$ 3.600 a R$ 5.000</option>
+          <option>R$ 5.100 +</option>
+        </select>
+        <button class="contact__send" type="submit">Enviar</button>
+        <p class="contact__status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+<!--/partial:contact-->
+
+<!--partial:footer-->
+  <!-- ═════════ RODAPÉ ═════════ -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__rule" aria-hidden="true"></div>
+      <div class="footer__bar">
+        <a class="footer__brand" href="#" aria-label="Matheus Lucena — voltar ao topo">
+          <img class="footer__avatar" src="img/avatar.png" alt="" width="69" height="69" loading="lazy">
+          <span class="footer__name">Matheus<b>Lucena</b></span>
+        </a>
+        <div class="footer__right">
+          <nav class="footer__links" aria-label="Rodapé">
+            <a href="#sobre">Sobre mim</a>
+            <a href="#projetos">Projetos</a>
+            <a href="#contato">Entrar em contato</a>
+          </nav>
+          <div class="footer__social">
+            <a href="https://www.instagram.com/grero.estudio/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg viewBox="0 0 27 27" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="1.6" y="1.6" width="23.8" height="23.8" rx="7"/><circle cx="13.5" cy="13.5" r="5.6"/><circle cx="20.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/matheus-lucena-726a74404/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <svg viewBox="0 0 27 27" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="1.6" y="1.6" width="23.8" height="23.8" rx="7"/><circle cx="8.6" cy="8.6" r="1.2" fill="currentColor" stroke="none"/><path d="M8.6 12v7.6M13 19.6V12m0 3.6c0-2.2 1.6-3.7 3.6-3.7 2 0 3 1.4 3 3.6v4.1" stroke-linecap="round"/></svg>
+            </a>
+            <a href="https://www.behance.net/matheuslucenadesign" target="_blank" rel="noopener noreferrer" aria-label="Behance"><span class="footer__be" aria-hidden="true">Bē</span></a>
+          </div>
+        </div>
+      </div>
+      <p class="footer__copy"><b>Copyright:</b> © 2026 Matheus Lucena.</p>
+      <p class="footer__giant">Product <br>Designer and <br>Branding</p>
+    </div>
+  </footer>
+<!--/partial:footer-->
+
+  <!-- cópia de segurança dos dados (gerada por build.py); usada só ao abrir o arquivo direto do disco -->
+  <script type="application/json" id="portfolio-seed">
+{
+  "section": {
+    "eyebrow": "Conceito & Criação",
+    "title": "Projetos que transformam ideias em experiências.",
+    "all_label": "Todos"
+  },
+  "categories": [
+    "Website",
+    "Apps",
+    "E-commerce",
+    "Sistemas",
+    "Branding"
+  ],
+  "projects": [
+    {
+      "title": "Brandbook | Revitalle",
+      "category": "Branding",
+      "description": "Desenvolvi toda a identidade visual e o brandbook, traduzindo a essência, os valores e o posicionamento da marca.",
+      "image": "img/projects/revitalle.webp",
+      "image_alt": "Mockup da campanha da Revitalle: \"Seu estofado como novo\"",
+      "link": "#",
+      "gallery": [
+        {
+          "image": "img/projects/revitalle/01.webp",
+          "alt": "Capa do brandbook da Revitalle"
+        },
+        {
+          "image": "img/projects/revitalle/02.webp",
+          "alt": "Marca da Revitalle em fundo claro"
+        },
+        {
+          "image": "img/projects/revitalle/03.webp",
+          "alt": "Sumário do brandbook"
+        },
+        {
+          "image": "img/projects/revitalle/04.webp",
+          "alt": "Apresentando a Revitalle"
+        },
+        {
+          "image": "img/projects/revitalle/05.webp",
+          "alt": "Manifesto da marca"
+        },
+        {
+          "image": "img/projects/revitalle/06.webp",
+          "alt": "De onde vem a Revitalle"
+        },
+        {
+          "image": "img/projects/revitalle/07.webp",
+          "alt": "A essência por trás do nome"
+        },
+        {
+          "image": "img/projects/revitalle/08.webp",
+          "alt": "Propósito, missão, visão e valores"
+        },
+        {
+          "image": "img/projects/revitalle/09.webp",
+          "alt": "Posicionamento da marca"
+        }
+      ],
+      "button_label": "",
+      "slug": ""
+    },
+    {
+      "title": "Deezer | Redesign de Interface",
+      "category": "Website",
+      "description": "Criei uma proposta de redesign para o Deezer, explorando uma nova experiência visual e uma navegação mais intuitiva.",
+      "image": "img/projects/deezer.webp",
+      "image_alt": "Proposta de redesign da página inicial do Deezer",
+      "link": "",
+      "gallery": [],
+      "button_label": "",
+      "slug": ""
+    },
+    {
+      "title": "Trilunna — Design & E-commerce",
+      "category": "E-commerce",
+      "description": "Desenvolvi peças gráficas, embalagens e materiais de comunicação, fortalecendo a identidade visual da marca em diferentes canais.",
+      "image": "img/projects/trilunna.webp",
+      "image_alt": "Loja virtual Trilunna em um notebook",
+      "link": "",
+      "gallery": [],
+      "button_label": "",
+      "slug": ""
+    },
+    {
+      "title": "Brandbook | Grero Estúdio",
+      "category": "Branding",
+      "description": "Criei a identidade visual do estúdio, desenvolvendo uma linguagem própria para transmitir sua essência e posicionamento criativo.",
+      "image": "img/projects/grero.webp",
+      "image_alt": "Cartazes da identidade visual do Grero Estúdio",
+      "link": "",
+      "gallery": [],
+      "button_label": "",
+      "slug": ""
+    }
+  ]
+}
+  </script>
+
+  <script src="hero-reveal.js" defer></script>
+  <script src="projects.js" defer></script>
+  <script src="nav.js" defer></script>
+  <script src="contact.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+/* ─────────────────────────────────────────────────────────────
+   Rodapé — prancheta de 1200 px (continua logo abaixo de "Contato").
+   Escreva em "px de design"; o build.py converte para calc(N * var(--u)).
+   Use "rpx" para px reais (ex.: tamanho mínimo de fonte).
+   ───────────────────────────────────────────────────────────── */
+
+.footer { position: relative; background: #000; container-type: inline-size; color: #fff; overflow: hidden; }
+.footer__inner { --u: calc(100cqw / 1200); }
+.footer__inner { position: relative; height: calc(490 * var(--u)); }
+.footer a { color: inherit; text-decoration: none; }
+
+.footer__rule { position: absolute; left: calc(48 * var(--u)); right: calc(48 * var(--u)); top: 0; border-top: 1px solid rgba(255,255,255,.5); }
+
+.footer__bar { position: absolute; left: calc(96 * var(--u)); right: calc(96 * var(--u)); top: calc(19 * var(--u)); height: calc(55 * var(--u)); display: flex; align-items: center; justify-content: space-between; }
+
+/* marca (mesmo cartão do topo, na escala do rodapé) */
+.footer__brand {
+  position: relative; flex: none; width: calc(232 * var(--u)); height: calc(55 * var(--u)); box-sizing: border-box;
+  border: 1px solid rgba(255,255,255,.2); border-radius: calc(28 * var(--u));
+  background: linear-gradient(180deg, #161616, #1a1a1a);
+  display: flex; align-items: center; gap: calc(14 * var(--u)); padding: 0 0 0 calc(9 * var(--u));
+}
+.footer__avatar { width: calc(45 * var(--u)); height: calc(45 * var(--u)); border-radius: 50%; object-fit: cover; flex: none; }
+.footer__name { font: 500 calc(18.9 * var(--u))/1 var(--name); color: #ddd; white-space: nowrap; font-size: max(11px, calc(18.9 * var(--u))); }
+.footer__name b { font-weight: 600; margin-left: .27em; }
+
+.footer__right { display: flex; align-items: center; gap: calc(28 * var(--u)); padding-top: calc(5 * var(--u)); }
+.footer__links { display: flex; align-items: center; gap: calc(29 * var(--u)); font: 400 calc(20.2 * var(--u))/1 var(--gothic); color: #ededed; white-space: nowrap; font-size: max(11px, calc(20.2 * var(--u))); }
+.footer__links a, .footer__social a { transition: opacity .25s; }
+.footer__links a:hover, .footer__links a:focus-visible, .footer__social a:hover, .footer__social a:focus-visible { opacity: .65; }
+.footer a:focus-visible { outline: calc(2 * var(--u)) solid var(--blue); outline-offset: calc(4 * var(--u)); border-radius: calc(6 * var(--u)); }
+.footer__social { display: flex; align-items: center; gap: calc(15 * var(--u)); color: #fff; margin-top: -7px; }
+.footer__social a { display: flex; align-items: center; justify-content: center; height: calc(27 * var(--u)); }
+.footer__social svg { display: block; width: calc(27 * var(--u)); height: calc(27 * var(--u)); }
+.footer__be { font: 600 calc(21.5 * var(--u))/1 var(--name); letter-spacing: -.5px; font-size: max(13px, calc(21.5 * var(--u))); }
+
+.footer__copy { position: absolute; left: 0; right: 0; top: calc(108 * var(--u)); margin: 0; text-align: center; font: 400 calc(20.2 * var(--u))/1.2 var(--gothic); color: #e5e5e5; font-size: max(11px, calc(20.2 * var(--u))); }
+.footer__copy b { font-weight: 700; }
+
+.footer__giant {
+  position: absolute; left: 0; right: 0; bottom: -14px; margin: 0; text-align: center; text-transform: uppercase;
+  font: 700 calc(118 * var(--u))/calc(100 * var(--u)) var(--gothic); letter-spacing: 0; color: #fff; white-space: nowrap;
+  font-size: max(28px, calc(118 * var(--u)));
+}
+
+/* ── celular / tablet ── */
+@media (max-width: 900px) {
+  .footer__inner { --u: min(calc(100cqw / 700), 1.1px); }
+  .footer__inner { width: calc(700 * var(--u)); margin: 0 auto; height: auto; padding: 0 0 calc(36 * var(--u)); }
+  .footer__rule { position: static; margin: 0 calc(24 * var(--u)); }
+  .footer__bar { position: static; height: auto; flex-wrap: wrap; row-gap: calc(26 * var(--u)); margin: calc(34 * var(--u)) calc(36 * var(--u)) 0; }
+  .footer__brand { width: calc(300 * var(--u)); height: calc(70 * var(--u)); border-radius: calc(35 * var(--u)); padding-left: calc(12 * var(--u)); gap: calc(20 * var(--u)); }
+  .footer__avatar { width: calc(58 * var(--u)); height: calc(58 * var(--u)); }
+  .footer__name { font-size: max(12px, calc(25 * var(--u))); }
+  .footer__right { display: contents; padding: 0; }
+  .footer__links { order: 3; flex: 0 0 100%; justify-content: center; gap: calc(36 * var(--u)); font-size: max(12px, calc(26 * var(--u))); }
+  .footer__social { gap: calc(20 * var(--u)); margin-top: 0; }
+  .footer__social svg { width: calc(34 * var(--u)); height: calc(34 * var(--u)); }
+  .footer__social a { height: calc(34 * var(--u)); }
+  .footer__be { font-size: max(14px, calc(29 * var(--u))); }
+  .footer__copy { position: static; margin: calc(34 * var(--u)) calc(24 * var(--u)) 0; font-size: max(11px, calc(22 * var(--u))); }
+  .footer__giant { position: static; margin: calc(36 * var(--u)) 0 0; font-size: 12.3cqw; line-height: .84; }
+}

@@ -1,0 +1,235 @@
+/* ─────────────────────────────────────────────────────────────
+   Hero — Matheus Lucena
+   DESKTOP: desenhado numa prancheta de 1800 × 1301 px e escalado
+   proporcionalmente (1 unidade de design = --u). A 1800 px de largura
+   cada valor abaixo é exatamente o px do layout original.
+   Escreva os valores aqui em "px de design"; o build.py converte.
+   ───────────────────────────────────────────────────────────── */
+
+.hero {
+  position: relative;
+  container-type: size;           /* permite usar cqw / cqh dos filhos */
+  width: 100%;
+  height: 100vh; height: 100svh;  /* a hero ocupa exatamente a tela, sem rolagem */
+  background: linear-gradient(180deg, #05060a 0, #0c0e13 45%, #0a0b0f 78%, #000 100%);
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+  --ox: 50%; --oy: 50%;            /* usado pelo JS para alinhar o canvas à foto */
+}
+.hero__frame {
+  /* 1 unidade de design (--u): a prancheta 1800×1301 cabe inteira na tela, qualquer que seja a proporção */
+  --u: min(calc(100cqw / 1800), calc(100cqh / 1301));
+  /* foto: preenche a área abaixo da barra (como no layout) e só corta o que passar da tela */
+  --stage-h: calc(100cqh - 101 * var(--u));
+  --art-w: calc(var(--stage-h) * 1.5);
+  position: absolute; inset: 0;
+}
+
+/* ── foto + revelação (1800 × 1200, encostada embaixo) ── */
+.hero__art {
+  --a: calc(var(--art-w) / 1800);                       /* 1 px da foto original na tela */
+  position: absolute; z-index: 1;
+  width: var(--art-w); height: calc(var(--art-w) / 1.5);
+  /* telas mais largas que o layout: a foto encosta à direita e o resto é fundo escuro com borda esfumada;
+     telas mais estreitas: a foto é cortada nas laterais mantendo o rosto à vista */
+  left: max(calc(100cqw - var(--art-w)), calc((100cqw - var(--art-w)) * .72));
+  top: calc(100 * var(--u));
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 8%);
+          mask-image: linear-gradient(90deg, transparent 0, #000 8%);
+}
+.hero__base, .hero__halo, .hero__reveal, .hero__trail {
+  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+}
+.hero__base { object-fit: cover; object-position: var(--ox) var(--oy); user-select: none; -webkit-user-drag: none; }
+.hero__halo { z-index: 1; opacity: 0; transition: opacity .6s ease; }
+.hero__reveal { z-index: 2; }
+.hero__trail { z-index: 3; mix-blend-mode: screen; }
+.hero.is-ready .hero__halo { opacity: 1; }
+
+/* sombra suave que a barra de navegação projeta sobre a foto */
+.hero__shade {
+  position: absolute; z-index: 2; left: 0; top: 138px; width: 100%; height: 110px;
+  background: linear-gradient(180deg, rgba(0,0,0,.42), rgba(0,0,0,0));
+  pointer-events: none;
+}
+
+/* ── navegação: fixa no topo, com efeito de vidro; só o traço inferior ── */
+.nav { --u: min(calc(100vw / 1800), calc(100svh / 1301)); }   /* mesma escala da hero */
+.nav {
+  position: fixed; z-index: 50; left: 0; top: 0; width: 100%; height: 138px;
+  border-bottom: 1px solid rgba(255,255,255,.28);
+  background: rgba(10,10,12,.42);
+  -webkit-backdrop-filter: blur(20px) saturate(1.35); backdrop-filter: blur(20px) saturate(1.35);
+  pointer-events: none;
+}
+.nav a { pointer-events: auto; text-decoration: none; }
+.nav__brand {
+  position: absolute; left: 71px; top: 27px; width: 347px; height: 80px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 40px;
+  background: linear-gradient(180deg, #161616, #1a1a1a);
+  display: block;
+}
+.nav__avatar {
+  position: absolute; left: 15px; top: 5px; width: 69px; height: 69px;
+  border-radius: 50%; object-fit: cover;
+}
+.nav__name {
+  position: absolute; left: 100px; top: 0; height: 78px; display: flex; align-items: center;
+  font: 500 29.4px/1 var(--name); color: #ddd; letter-spacing: 0; white-space: nowrap;
+}
+.nav__name b { font-weight: 600; margin-left: .27em; }
+.nav__links {
+  position: absolute; right: 86px; top: 0; height: 136px;
+  display: flex; align-items: center; gap: 41px;
+  font: 400 30.3px/1 var(--gothic); color: #ededed; padding-top: 8px; white-space: nowrap;
+}
+.nav__toggle { display: none; }
+.nav__links a { color: inherit; transition: opacity .25s; }
+.nav__links a:hover, .nav__links a:focus-visible { opacity: .65; }
+
+/* ── conteúdo ── */
+.hero__content { position: absolute; z-index: 5; left: 72px; bottom: 173px; width: 760px; height: 672px; pointer-events: none; }  /* ancorado embaixo: 456 → 1128 na prancheta */
+.hero__content a { pointer-events: auto; }
+
+.tag {
+  display: inline-block; height: 60px; padding: 0 17px; line-height: 58px;
+  border: 1px solid rgba(255,255,255,.42); border-radius: 22px;
+  background: linear-gradient(180deg, rgba(255,255,255,.115), rgba(255,255,255,.14));
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  font: 400 21px/62px var(--gothic); color: #adadae; white-space: pre; margin: 0;
+}
+.hero__title {
+  margin: 0; position: absolute; left: 1px; top: 90px;
+  font: 700 84.3px/75px var(--gothic); color: #fff; letter-spacing: 0; white-space: nowrap;
+}
+.hero__lead {
+  margin: 0; position: absolute; left: 0; top: 400px;
+  font: 400 30.2px/45px var(--gothic); color: #e9ecf0; white-space: nowrap;
+}
+
+.btn {
+  position: absolute; top: 594px; height: 78px; width: 343px;
+  display: flex; align-items: center; justify-content: center; gap: 14px; padding-top: 8px;
+  border-radius: 24px; text-decoration: none;
+  font-family: var(--gothic); font-size: 30px; line-height: 1; white-space: nowrap;
+  transition: transform .3s ease, box-shadow .3s ease, background .3s ease;
+}
+.btn--primary { left: 0; background: var(--orange); border: 1px solid rgba(255,255,255,.16); color: #ffeee5; font-weight: 700; }
+.btn--ghost { left: 362px; border: 1.5px solid #fff; color: #fff; font-weight: 400;
+  background: rgba(0,0,0,.05); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.btn--ghost svg { width: 16px; height: 19px; margin-top: 2px; }
+.btn--primary:hover { transform: translateY(-2px); box-shadow: 0 14px 40px -10px rgba(255,89,0,.7); }
+.btn--ghost:hover { background: rgba(255,255,255,.08); }
+.btn:focus-visible, .nav a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+
+/* ── ícones flutuantes (vidro): ficam presos à foto, então acompanham o rosto em qualquer tela ── */
+.tool {
+  position: absolute; z-index: 5; border-radius: 50%; aspect-ratio: 1;
+  display: grid; place-items: center; pointer-events: none;
+  background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.10), rgba(255,255,255,.03) 60%, rgba(255,255,255,.04));
+  border: 1px solid rgba(255,255,255,.22);
+  -webkit-backdrop-filter: blur(calc(5 * var(--a))); backdrop-filter: blur(calc(5 * var(--a)));
+  animation: drift var(--t, 9s) ease-in-out var(--d) infinite;   /* deriva mínima, só para não ficar estático */
+  will-change: transform;
+}
+.tool img { display: block; width: var(--w); height: auto; }
+.tool--blue   { box-shadow: 0 0 calc(22 * var(--a)) rgba(26,127,255,.22), inset 0 0 calc(18 * var(--a)) rgba(26,127,255,.14); border-color: rgba(120,170,255,.28); }
+.tool--orange { box-shadow: 0 calc(12 * var(--a)) calc(30 * var(--a)) rgba(255,89,0,.2), inset 0 0 calc(18 * var(--a)) rgba(255,89,0,.10); border-color: rgba(255,160,110,.32); }
+.tool--glass  { box-shadow: none; border-color: rgba(255,255,255,.26); background: rgba(255,255,255,.07); }
+
+/* left / top / width em % da foto (1800 × 1200); --w = largura do desenho dentro do círculo */
+.tool--claude      { left: 79.611%; top: 60.083%; width: 7.278%; --w: 68%; --d: 0s; --t: 9s; --dx: 2; --dy: 3; }
+.tool--framer      { left: 90.167%; top: 70.667%; width: 6.222%; --w: 42%; --d: -2s; --t: 11s; --dx: 3; --dy: 2.5; }
+.tool--openai      { left: 56.750%; top: 79.750%; width: 4.944%; --w: 64%; --d: -4s; --t: 8s; --dx: 2.5; --dy: 3; }
+.tool--photoshop   { left: 79.361%; top: 81.875%; width: 4.889%; --w: 66%; --d: -1s; --t: 10s; --dx: 2; --dy: 2.5; }
+.tool--figma       { left: 61.667%; top: 86.000%; width: 6.667%; --w: 45%; --d: -3s; --t: 12s; --dx: 3; --dy: 3; }
+.tool--illustrator { left: 89.667%; top: 86.417%; width: 6.167%; --w: 51%; --d: -5s; --t: 9.5s; --dx: 2.5; --dy: 2; }
+
+/* movimento bem curto (2–3 px da foto) em trajeto orgânico: perceptível só se você olhar com calma */
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0); }
+  30%      { transform: translate(calc(var(--dx) * var(--a)), calc(var(--dy) * var(--a) * -1)); }
+  65%      { transform: translate(calc(var(--dx) * var(--a) * -.7), calc(var(--dy) * var(--a) * .6)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tool { animation: none; will-change: auto; }
+  *, *::before, *::after { transition-duration: .001ms !important; }
+}
+
+/* @mobile */
+
+/* ───────── RETRATO (celular e tablet em pé): foto no alto, texto embaixo, tudo na mesma tela ───────── */
+@media (max-aspect-ratio: 1/1) {
+  .hero { background: #000; }
+  .hero__frame {
+    --u: 1px;
+    /* a foto cabe na faixa acima do texto: rosto inteiro à vista */
+    --art-w: min(calc(100cqw * 1.75), calc((52cqh - 70px) * 2));
+  }
+  .hero__art {
+    left: max(calc(100cqw - var(--art-w)), calc((100cqw - var(--art-w)) * .9));
+    top: calc(5.5 * 1cqh);
+  }
+  .hero__shade, .tool { display: none; }
+
+  .nav {
+    height: auto; padding: max(10px, env(safe-area-inset-top)) 16px 10px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(10,10,12,.5);
+  }
+  .nav__brand { position: relative; left: 0; top: 0; width: auto; height: min(12.4vw, 6.6svh); padding: 0 min(4.4vw, 2.3svh) 0 4px; display: flex; align-items: center; gap: 9px; border-radius: 99px; }
+  .nav__avatar { position: relative; left: 0; top: 0; width: min(9vw, 4.8svh); height: min(9vw, 4.8svh); flex: none; }
+  .nav__name { position: static; height: auto; font-size: min(3.9vw, 2.1svh); }
+
+  /* menu hambúrguer: todos os links, num painel que abre sob a barra */
+  .nav__toggle {
+    pointer-events: auto; display: grid; place-items: center; flex: none; cursor: pointer;
+    width: min(12.4vw, 6.6svh); height: min(12.4vw, 6.6svh); padding: 0; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.2); background: linear-gradient(180deg, #161616, #1a1a1a); color: #ededed;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .nav__toggle span, .nav__toggle span::before, .nav__toggle span::after {
+    display: block; width: 18px; height: 2px; border-radius: 2px; background: currentColor;
+    transition: transform .3s ease, background .3s ease;
+  }
+  .nav__toggle span { position: relative; }
+  .nav__toggle span::before, .nav__toggle span::after { content: ""; position: absolute; left: 0; }
+  .nav__toggle span::before { top: -6px; }
+  .nav__toggle span::after  { top: 6px; }
+  .nav.is-open .nav__toggle span { background: transparent; }
+  .nav.is-open .nav__toggle span::before { transform: translateY(6px) rotate(45deg); }
+  .nav.is-open .nav__toggle span::after  { transform: translateY(-6px) rotate(-45deg); }
+  .nav__toggle:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+  .nav__links {
+    position: absolute; top: calc(100% + 8px); left: 16px; right: 16px; height: auto; padding: 8px;
+    flex-direction: column; align-items: stretch; gap: 2px;
+    font-size: min(4.4vw, 2.4svh);
+    border: 1px solid rgba(255,255,255,.2); border-radius: 22px;
+    background: rgba(10,10,12,.92); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    opacity: 0; visibility: hidden; transform: translateY(-8px); pointer-events: none;
+    transition: opacity .25s ease, transform .25s ease, visibility 0s linear .25s;
+  }
+  .nav.is-open .nav__links { opacity: 1; visibility: visible; transform: none; pointer-events: auto; transition-delay: 0s; }
+  .nav__links a { padding: min(3.6vw, 1.9svh) 16px; border-radius: 14px; }
+  .nav__links a:active { background: rgba(255,255,255,.08); }
+
+  .hero__content {
+    left: 0; right: 0; top: auto; bottom: 0; width: auto; height: auto;
+    padding: 0 20px max(22px, env(safe-area-inset-bottom));
+    display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 10px;
+  }
+  /* degradê que funde o texto com a foto, sem ocupar espaço no layout */
+  .hero__content::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; top: -16svh; z-index: -1;
+    background: linear-gradient(0deg, #000 0%, rgba(0,0,0,.94) 62%, rgba(0,0,0,0) 100%); pointer-events: none; }
+  .tag { flex: 0 0 auto; width: max-content; height: min(9vw, 4.6svh); line-height: min(8.6vw, 4.4svh); font-size: min(3vw, 1.6svh); padding: 0 12px; border-radius: 14px; }
+  .hero__title { position: static; flex: 0 0 100%; margin-top: min(3.6vw, 1.8svh); font-size: min(9vw, 5.2svh); line-height: 1.06; white-space: normal; }
+  .hero__lead  { position: static; flex: 0 0 100%; margin-top: min(3.2vw, 1.6svh); font-size: min(3.8vw, 2.1svh); line-height: 1.5; white-space: normal; max-width: 34em; }
+  .hero__lead br, .hero__title br { display: none; }
+  .btn { position: relative; left: 0; top: 0; width: auto; flex: 1 1 0; min-width: 0; height: min(12.5vw, 6.2svh); padding: 3px 10px 0; font-size: min(3.7vw, 2svh); border-radius: min(4.2vw, 2.2svh); margin-top: min(5vw, 2.6svh); gap: 8px; }
+  .btn--ghost svg { width: .75em; height: .95em; flex: none; }
+}

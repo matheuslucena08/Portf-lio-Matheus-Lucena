@@ -1,0 +1,21 @@
+/* Base compartilhada pelas duas páginas: fontes, cores e corpo da página. */
+
+@font-face { font-family: "Hero Gothic"; font-weight: 400; font-display: swap;
+  src: url("fonts/texgyreadventor-regular.otf") format("opentype"); }
+@font-face { font-family: "Hero Gothic"; font-weight: 700; font-display: swap;
+  src: url("fonts/texgyreadventor-bold.otf") format("opentype"); }
+@font-face { font-family: "Hero Name"; font-weight: 500; font-display: swap;
+  src: url("fonts/Inter-Medium.otf") format("opentype"); }
+@font-face { font-family: "Hero Name"; font-weight: 600; font-display: swap;
+  src: url("fonts/Inter-SemiBold.otf") format("opentype"); }
+
+:root {
+  --orange: #ff5900;
+  --blue: #3b82ff;
+  --gothic: "Hero Gothic", "Century Gothic", "CenturyGothic", "Avant Garde", sans-serif;
+  --name: "Hero Name", "Inter", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: #000; }
+body { margin: 0; background: #000; color: #fff; font-family: var(--gothic); -webkit-font-smoothing: antialiased; }
