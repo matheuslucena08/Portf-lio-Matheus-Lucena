@@ -1,0 +1,97 @@
+{
+  "section": {
+    "eyebrow": "Conceito & Criação",
+    "title": "Projetos que transformam ideias em experiências.",
+    "all_label": "Todos"
+  },
+  "categories": [
+    "Website",
+    "Apps",
+    "E-commerce",
+    "Sistemas",
+    "Branding"
+  ],
+  "projects": [
+    {
+      "title": "Brandbook | Revitalle",
+      "category": "Branding",
+      "description": "Desenvolvi toda a identidade visual e o brandbook, traduzindo a essência, os valores e o posicionamento da marca.",
+      "image": "img/projects/revitalle.webp",
+      "image_alt": "Mockup da campanha da Revitalle: \"Seu estofado como novo\"",
+      "link": "#",
+      "gallery": [
+        {
+          "image": "img/projects/revitalle/01.webp",
+          "alt": "Capa do brandbook da Revitalle"
+        },
+        {
+          "image": "img/projects/revitalle/02.webp",
+          "alt": "Marca da Revitalle em fundo claro"
+        },
+        {
+          "image": "img/projects/revitalle/03.webp",
+          "alt": "Sumário do brandbook"
+        },
+        {
+          "image": "img/projects/revitalle/04.webp",
+          "alt": "Apresentando a Revitalle"
+        },
+        {
+          "image": "img/projects/revitalle/05.webp",
+          "alt": "Manifesto da marca"
+        },
+        {
+          "image": "img/projects/revitalle/06.webp",
+          "alt": "De onde vem a Revitalle"
+        },
+        {
+          "image": "img/projects/revitalle/07.webp",
+          "alt": "A essência por trás do nome"
+        },
+        {
+          "image": "img/projects/revitalle/08.webp",
+          "alt": "Propósito, missão, visão e valores"
+        },
+        {
+          "image": "img/projects/revitalle/09.webp",
+          "alt": "Posicionamento da marca"
+        }
+      ],
+      "button_label": "",
+      "slug": ""
+    },
+    {
+      "title": "Deezer | Redesign de Interface",
+      "category": "Website",
+      "description": "Criei uma proposta de redesign para o Deezer, explorando uma nova experiência visual e uma navegação mais intuitiva.",
+      "image": "img/projects/deezer.webp",
+      "image_alt": "Proposta de redesign da página inicial do Deezer",
+      "link": "",
+      "gallery": [],
+      "button_label": "",
+      "slug": ""
+    },
+    {
+      "title": "Trilunna — Design & E-commerce",
+      "category": "E-commerce",
+      "description": "Desenvolvi peças gráficas, embalagens e materiais de comunicação, fortalecendo a identidade visual da marca em diferentes canais.",
+      "image": "img/projects/trilunna.webp",
+      "image_alt": "Loja virtual Trilunna em um notebook",
+      "link": "",
+      "gallery": [],
+      "button_label": "",
+      "slug": ""
+    },
+    {
+      "title": "Brandbook | Grero Estúdio",
+      "category": "Branding",
+      "description": "Criei a identidade visual do estúdio, desenvolvendo uma linguagem própria para transmitir sua essência e posicionamento criativo.",
+      "image": "img/projects/grero.webp",
+      "image_alt": "Cartazes da identidade visual do Grero Estúdio",
+      "link": "",
+      "gallery": [],
+      "button_label": "",
+      "slug": ""
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+  <!-- ═════════ ENTRE EM CONTATO — formulário enviado pelo Netlify Forms ═════════ -->
+  <section class="contact" id="contato" aria-labelledby="contact-title">
+    <div class="contact__inner">
+      <picture class="contact__bg" aria-hidden="true">
+        <source media="(max-width: 900px)" srcset="img/contact-bg-m.webp" type="image/webp">
+        <source media="(max-width: 900px)" srcset="img/contact-bg-m.jpg">
+        <source srcset="img/contact-bg.webp" type="image/webp">
+        <img src="img/contact-bg.jpg" alt="" loading="lazy" decoding="async">
+      </picture>
+
+      <div class="contact__text">
+        <p class="contact__tag">Vamos criar algo juntos</p>
+        <h2 class="contact__title" id="contact-title">Seu projeto <br>começa aqui.</h2>
+        <p class="contact__lead">Toda boa colaboração começa com uma <br>conversa. Compartilhe sua ideia ou projeto. Será <br>um prazer conhecer seus planos e explorar novas <br>possibilidades juntos.</p>
+      </div>
+
+      <form class="contact__card" name="contato" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" data-contact-form novalidate>
+        <input type="hidden" name="form-name" value="contato">
+        <p class="contact__hp"><label>Não preencha: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <label class="sr-only" for="c-name">Seu nome</label>
+        <input class="field" id="c-name" name="name" type="text" placeholder="Seu nome" autocomplete="name" required>
+        <label class="sr-only" for="c-email">E-mail</label>
+        <input class="field" id="c-email" name="email" type="email" placeholder="E-mail" autocomplete="email" required>
+        <label class="sr-only" for="c-topic">O que vamos desenvolver?</label>
+        <input class="field" id="c-topic" name="topic" type="text" placeholder="O que vamos desenvolver?">
+        <label class="sr-only" for="c-message">Descreva seu projeto</label>
+        <textarea class="field" id="c-message" name="message" placeholder="Descreva seu projeto" required></textarea>
+        <label class="sr-only" for="c-size">Quantidade de funcionários</label>
+        <select class="field" id="c-size" name="employees">
+          <option value="" selected disabled hidden>Quantidade de funcionários</option>
+          <option>Apenas 1</option>
+          <option>Eu e mais um</option>
+          <option>Até 5</option>
+          <option>Até 10</option>
+          <option>Mais que 10</option>
+        </select>
+        <label class="sr-only" for="c-budget">Orçamento esperado</label>
+        <select class="field" id="c-budget" name="budget">
+          <option value="" selected disabled hidden>Orçamento esperado</option>
+          <option>R$ 1.500 a R$ 2.000</option>
+          <option>R$ 2.100 a R$ 3.500</option>
+          <option>R$ 3.600 a R$ 5.000</option>
+          <option>R$ 5.100 +</option>
+        </select>
+        <button class="contact__send" type="submit">Enviar</button>
+        <p class="contact__status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>

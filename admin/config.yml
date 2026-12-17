@@ -1,0 +1,72 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  Painel do portfólio (Decap CMS)  →  acesse em  https://SEU-SITE/admin
+#  Passo a passo completo no README.md
+# ─────────────────────────────────────────────────────────────────────────────
+
+backend:
+  name: github
+  repo: SEU-USUARIO/NOME-DO-REPOSITORIO     # ← troque pelo seu repositório no GitHub
+  branch: main
+  # Fora do Netlify, descomente e aponte para o seu servidor de autenticação OAuth:
+  # base_url: https://SEU-SERVIDOR-OAUTH
+  # auth_endpoint: auth
+
+# Para testar o painel no seu computador (sem login): rode `npx decap-server`
+# e abra http://localhost:8000/admin/ (com `python3 -m http.server 8000`)
+local_backend: true
+
+locale: pt
+site_url: https://SEU-SITE.com               # ← opcional, para o link "ver site" do painel
+media_folder: img/projects                   # onde as imagens enviadas ficam salvas no repositório
+public_folder: img/projects                  # como o site as enxerga (caminho relativo ao index.html)
+
+collections:
+  - name: portfolio
+    label: Portfólio
+    files:
+      - name: projetos
+        label: Seção de projetos
+        file: content/portfolio.json
+        fields:
+          - label: Cabeçalho da seção
+            name: section
+            widget: object
+            fields:
+              - { label: Etiqueta (pílula acima do título), name: eyebrow, widget: string, default: Conceito & Criação }
+              - { label: Título, name: title, widget: text, default: Projetos que transformam ideias em experiências. }
+              - { label: Nome do filtro que mostra tudo, name: all_label, widget: string, default: Todos }
+
+          - label: Categorias (botões de filtro, na ordem em que aparecem)
+            name: categories
+            widget: list
+            hint: "Se criar uma categoria nova, adicione também na lista de opções de 'Categoria' dos projetos (arquivo admin/config.yml)."
+            field: { label: Categoria, name: categoria, widget: string }
+
+          - label: Projetos
+            name: projects
+            widget: list
+            label_singular: projeto
+            summary: "{{fields.title}} · {{fields.category}}"
+            hint: "Arraste para reordenar: o primeiro da lista aparece primeiro no site."
+            fields:
+              - { label: Título, name: title, widget: string }
+              - label: Categoria
+                name: category
+                widget: select
+                options: [Website, Apps, E-commerce, Sistemas, Branding]   # mantenha igual à lista acima
+              - { label: Descrição curta (até ~3 linhas), name: description, widget: text }
+              - { label: Capa (proporção 783 × 506 px ou parecida), name: image, widget: image, choose_url: false }
+              - { label: Texto alternativo da capa (acessibilidade), name: image_alt, widget: string, required: false }
+              - { label: Link externo (opcional — se preencher, a página do projeto mostra o botão "Acessar projeto"), name: link, widget: string, required: false }
+              - { label: Texto do botão (opcional, padrão "Acessar projeto"), name: button_label, widget: string, required: false }
+              - { label: Endereço da página (opcional — deixe em branco, é criado a partir do título), name: slug, widget: string, required: false }
+              - label: Páginas do projeto (imagens que aparecem na página do projeto, de cima para baixo)
+                name: gallery
+                widget: list
+                required: false
+                label_singular: página
+                summary: "{{fields.alt}}"
+                hint: "Use imagens 16:9 (por exemplo 1920 × 1080 px). Arraste para reordenar."
+                fields:
+                  - { label: Imagem, name: image, widget: image, choose_url: false }
+                  - { label: Descrição da imagem (acessibilidade), name: alt, widget: string, required: false }
