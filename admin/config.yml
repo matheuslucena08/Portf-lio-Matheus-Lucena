@@ -5,7 +5,7 @@
 
 backend:
   name: github
-  repo: SEU-USUARIO/NOME-DO-REPOSITORIO     # ← troque pelo seu repositório no GitHub
+  repo: matheuslucena08/Portf-lio-Matheus-Lucena
   branch: main
   # Fora do Netlify, descomente e aponte para o seu servidor de autenticação OAuth:
   # base_url: https://SEU-SERVIDOR-OAUTH
