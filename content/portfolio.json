@@ -19,39 +19,35 @@
       "gallery": [
         {
           "image": "img/projects/frame-1.jpg",
-          "alt": "Capa do brandbook da Revitalle"
+          "alt": ""
         },
         {
-          "image": "img/projects/frame-3.png",
-          "alt": "Marca da Revitalle em fundo claro"
+          "image": "img/projects/frame-2.png",
+          "alt": ""
         },
         {
-          "image": "img/projects/revitalle/03.webp",
-          "alt": "Sumário do brandbook"
+          "image": "img/projects/frame-5.png",
+          "alt": ""
         },
         {
-          "image": "img/projects/revitalle/04.webp",
-          "alt": "Apresentando a Revitalle"
+          "image": "img/projects/frame-6.png",
+          "alt": ""
         },
         {
-          "image": "img/projects/revitalle/05.webp",
-          "alt": "Manifesto da marca"
+          "image": "img/projects/frame-7.png",
+          "alt": ""
         },
         {
-          "image": "img/projects/revitalle/06.webp",
-          "alt": "De onde vem a Revitalle"
+          "image": "img/projects/frame-8.png",
+          "alt": ""
         },
         {
-          "image": "img/projects/revitalle/07.webp",
-          "alt": "A essência por trás do nome"
+          "image": "img/projects/frame-10.png",
+          "alt": ""
         },
         {
-          "image": "img/projects/revitalle/08.webp",
-          "alt": "Propósito, missão, visão e valores"
-        },
-        {
-          "image": "img/projects/revitalle/09.webp",
-          "alt": "Posicionamento da marca"
+          "image": "img/projects/frame-11.png",
+          "alt": ""
         }
       ],
       "title": "Revitalle | Brandbook",
