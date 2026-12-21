@@ -190,9 +190,16 @@
       "gallery": [
         {
           "image": "img/projects/home-page.jpg"
+        },
+        {
+          "image": "img/projects/home-page-1.jpg"
+        },
+        {
+          "image": "img/projects/home-page-2.jpg"
         }
       ],
-      "link": "#"
+      "link": "#",
+      "button_label": "Acessar projeto"
     }
   ]
 }
