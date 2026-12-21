@@ -191,7 +191,8 @@
         {
           "image": "img/projects/home-page.jpg"
         }
-      ]
+      ],
+      "link": "#"
     }
   ]
 }
