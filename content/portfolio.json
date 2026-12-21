@@ -181,6 +181,12 @@
       "image": "img/projects/grero.webp",
       "description": "Criei a identidade visual do estúdio, desenvolvendo uma linguagem própria para transmitir sua essência e posicionamento criativo.",
       "category": "Branding"
+    },
+    {
+      "title": "Barbearia Escobar ",
+      "category": "Website",
+      "description": "Desenvolvi um site institucional para a Barbearia Escobar, com foco em apresentar a marca, seus serviços e fortalecer sua presença digital por meio de uma experiência moderna, intuitiva e alinhada à identidade do negócio.",
+      "image": "img/projects/capa.jpg"
     }
   ]
 }
