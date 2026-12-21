@@ -187,35 +187,7 @@
       "category": "Website",
       "description": "Desenvolvi o site da Barbearia Escobar, destacando seus serviços e profissionais, fortalecendo sua presença digital.",
       "image": "img/projects/capa.jpg",
-      "gallery": [
-        {
-          "image": "img/projects/home-page.jpg"
-        },
-        {
-          "image": "img/projects/home-page-1.jpg"
-        },
-        {
-          "image": "img/projects/home-page-2.jpg"
-        },
-        {
-          "image": "img/projects/home-page-3.jpg"
-        },
-        {
-          "image": "img/projects/home-page-4.jpg"
-        },
-        {
-          "image": "img/projects/slice-1.jpg"
-        },
-        {
-          "image": "img/projects/slice-2.jpg"
-        },
-        {
-          "image": "img/projects/slice-3.jpg"
-        },
-        {
-          "image": "img/projects/slice-5.jpg"
-        }
-      ]
+      "gallery": []
     }
   ]
 }
