@@ -187,7 +187,11 @@
       "category": "Website",
       "description": "Desenvolvi o site da Barbearia Escobar, destacando seus serviços e profissionais, fortalecendo sua presença digital.",
       "image": "img/projects/capa.jpg",
-      "gallery": []
+      "gallery": [
+        {
+          "image": "img/projects/home-page.jpg"
+        }
+      ]
     }
   ]
 }
